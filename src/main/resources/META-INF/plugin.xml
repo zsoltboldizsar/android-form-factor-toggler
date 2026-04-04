@@ -19,6 +19,11 @@
     </description>
 
     <change-notes><![CDATA[
+        <b>0.8.1</b>
+        <ul>
+            <li>Fix the lookup of the device in focus.</li>
+            <li>Migrate to IntelliJ Platform Gradle plugin v2.x.</li>
+        </ul>
         <b>0.8.0</b>
         <ul>
             <li>Add an option to install the toggler action to Emulator and Device toolbars via Tools -> Android Form Factor Toggler -> Add to Emulator/Device toolbar. The toggler action therefore has been removed from the main toolbar.</li>
