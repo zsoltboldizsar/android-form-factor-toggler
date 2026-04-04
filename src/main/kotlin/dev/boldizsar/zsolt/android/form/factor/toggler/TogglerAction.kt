@@ -1,7 +1,6 @@
 package dev.boldizsar.zsolt.android.form.factor.toggler
 
 import com.android.ddmlib.IDevice
-import com.android.tools.idea.streaming.emulator.EmulatorToolWindowPanel
 import com.intellij.ide.util.PropertiesComponent
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.actionSystem.AnAction
@@ -55,7 +54,7 @@ class TogglerAction : AnAction(), Disposable {
             }
 
             val deviceInFocus = getDeviceInFocus(event)
-            val currentDevice = adb.devices.find { it.serialNumber == deviceInFocus.serialNumber }
+            val currentDevice = adb.devices.find { it.serialNumber == deviceInFocus?.serialNumber }
 
             if (currentDevice == null) {
                 NotificationProducer.showError(event.project, "Failed to identify current device.")
@@ -94,11 +93,6 @@ class TogglerAction : AnAction(), Disposable {
 
     override fun dispose() {
         // Clean-up resources here (listeners, heavy objects, etc.)
-    }
-
-    private fun getDeviceInFocus(event: AnActionEvent): AndroidDevice {
-        val serialNumber = (event.inputEvent.component.parent.parent.parent as EmulatorToolWindowPanel).emulator.emulatorId.serialNumber
-        return AndroidDevice(serialNumber = serialNumber)
     }
 
 }
