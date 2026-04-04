@@ -1,0 +1,18 @@
+[versions]
+# libraries
+kotlinx-coroutines = "1.10.2"
+junit = "4.13.2"
+
+# plugins
+changelog = "2.5.0"
+intelliJPlatform = "2.13.1"
+kotlin = "2.3.0"
+
+[libraries]
+kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+changelog = { id = "org.jetbrains.changelog", version.ref = "changelog" }
+intelliJPlatform = { id = "org.jetbrains.intellij.platform", version.ref = "intelliJPlatform" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
